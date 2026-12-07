@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | นายฐานวัฒน์ นันต์ธนาลินต์ - คณะแพทยศาสตร์ มศว</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun for clean Thai/English typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        swu: {
+                            red: '#B90E16',
+                            darkred: '#8A080E',
+                            lightred: '#FDF2F2',
+                            grey: '#8E9399',
+                            darkgrey: '#2D3136',
+                            gold: '#EAB308'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom decorative patterns matching the portfolio PDF design */
+        .bg-dot-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+        .bg-dot-pattern-red {
+            background-image: radial-gradient(rgba(185, 14, 22, 0.15) 1.5px, transparent 1.5px);
+            background-size: 18px 18px;
+        }
+        .text-outline {
+            -webkit-text-stroke: 1.5px #ffffff;
+            color: transparent;
+        }
+        .gold-bar {
+            background: linear-gradient(90deg, #FACC15 0%, #D97706 100%);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B90E16;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8A080E;
+        }
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-swu-red selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200/80 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand / Logo -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-swu-red flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Stylized SWU Grid Emblem SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9" stroke-dasharray="2 2"/>
+                            <path d="M8 7v10M12 6v12M16 7v10M6 10h12M6 14h12" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-swu-red text-base md:text-lg leading-tight">THANAWAT N.</span>
+                        <span class="block text-xs text-slate-500 font-medium">คณะแพทยศาสตร์ มศว</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2">
+                    <a href="#home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-swu-red hover:bg-swu-lightred transition-colors">หน้าแรก</a>
+                    <a href="#sop" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-swu-red hover:bg-swu-lightred transition-colors">Statement of Purpose</a>
+                    <a href="#profile" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-swu-red hover:bg-swu-lightred transition-colors">ประวัติส่วนตัว</a>
+                    <a href="#transcript" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-swu-red hover:bg-swu-lightred transition-colors">ผลการเรียน (ปพ.1)</a>
+                    <a href="#activities" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-swu-red hover:bg-swu-lightred transition-colors">กิจกรรม & อบรม</a>
+                    <a href="#volunteer" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-swu-red hover:bg-swu-lightred transition-colors">จิตอาสา</a>
+                </nav>
+
+                <!-- Action / Contact Button & Mobile Toggle -->
+                <div class="flex items-center space-x-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold text-white bg-swu-red hover:bg-swu-darkred shadow-md hover:shadow-lg transition-all">
+                        <i class="fa-solid fa-address-card mr-2"></i> ติดต่อ
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 shadow-xl">
+            <div class="flex flex-col space-y-1">
+                <a href="#home" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-swu-lightred hover:text-swu-red">หน้าแรก (Cover)</a>
+                <a href="#sop" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-swu-lightred hover:text-swu-red">Statement of Purpose</a>
+                <a href="#profile" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-swu-lightred hover:text-swu-red">ประวัติส่วนตัว & ทักษะ</a>
+                <a href="#transcript" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-swu-lightred hover:text-swu-red">ระเบียนแสดงผลการเรียน (ปพ.1)</a>
+                <a href="#activities" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-swu-lightred hover:text-swu-red">กิจกรรมและค่ายวิชาการ</a>
+                <a href="#volunteer" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-swu-lightred hover:text-swu-red">ผลงานจิตอาสา (Work)</a>
+                <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-semibold text-white bg-swu-red text-center mt-2">ข้อมูลติดต่อ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO / COVER SECTION (Page 1) -->
+    <section id="home" class="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden bg-gradient-to-br from-swu-red via-[#A30B12] to-swu-darkred text-white">
+        <!-- Decorative Elements matching Page 1 -->
+        <div class="absolute inset-0 bg-dot-pattern opacity-40 pointer-events-none"></div>
+        <!-- Curved Grey Accent Shape -->
+        <div class="hidden lg:block absolute -right-24 -bottom-24 w-[48%] h-[85%] bg-swu-grey/90 rounded-tl-[180px] pointer-events-none shadow-2xl"></div>
+        
+        <!-- Decorative Molecular & DNA SVG Graphics -->
+        <svg class="absolute top-24 left-6 w-32 h-32 text-white/10 animate-float pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="30" cy="30" r="8"/><circle cx="70" cy="25" r="6"/><circle cx="50" cy="70" r="10"/><circle cx="80" cy="75" r="5"/>
+            <line x1="36" y1="28" x2="64" y2="26"/><line x1="34" y1="37" x2="45" y2="61"/><line x1="59" y1="71" x2="75" y2="74"/>
+        </svg>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top University Header Badge -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8 md:mb-10">
+                <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white p-1.5 shadow-lg flex-shrink-0">
+                    <div class="w-full h-full rounded-full border-2 border-dashed border-swu-red flex flex-col items-center justify-center text-swu-red">
+                        <span class="text-[9px] font-bold tracking-tighter leading-none">มหาวิทยาลัย</span>
+                        <svg class="w-7 h-7 my-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M7 5v14M11 4v16M15 5v14M4 9h16M4 14h16" stroke-linecap="round"/>
+                        </svg>
+                        <span class="text-[8px] font-bold tracking-tighter leading-none">ศรีนครินทรวิโรฒ</span>
+                    </div>
+                </div>
+                <div class="text-center sm:text-left">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-wider uppercase">
+                        <span class="text-outline">PORT</span><span class="text-white">FOLIO</span>
+                    </div>
+                    <p class="text-xl sm:text-2xl md:text-3xl font-bold text-white/95 mt-0.5">มหาวิทยาลัยศรีนครินทรวิโรฒ</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- Left Column: Student & Faculty Details -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-sm font-medium">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 mr-2 animate-pulse"></span>
+                        แฟ้มสะสมผลงานเพื่อเข้าศึกษาต่อระดับอุดมศึกษา
+                    </div>
+
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+                            นาย ฐานวัฒน์ นันต์ธนาลินต์
+                        </h1>
+                        <p class="text-lg sm:text-xl text-white/80 font-medium mt-1">THANAWAT NANTANALIN</p>
+                    </div>
+
+                    <div class="bg-black/20 backdrop-blur-sm border border-white/15 rounded-2xl p-5 sm:p-6 space-y-2 max-w-2xl mx-auto lg:mx-0">
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 text-amber-300 font-bold text-xl sm:text-2xl">
+                            <i class="fa-solid fa-staff-snake"></i>
+                            <span>คณะแพทยศาสตร์</span>
+                        </div>
+                        <p class="text-lg sm:text-xl font-semibold text-white">หลักสูตรวิทยาศาสตรบัณฑิต</p>
+                        <p class="text-base sm:text-lg text-white/90">สาขาวิชาวิทยาศาสตร์การแพทย์ (Medical Science)</p>
+                    </div>
+
+                    <!-- Motto Box from Page 1 -->
+                    <div class="inline-flex items-center gap-3.5 px-5 py-3.5 rounded-2xl border-2 border-white/80 bg-swu-darkred/50 shadow-lg max-w-xl">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-swu-darkred flex items-center justify-center flex-shrink-0 shadow">
+                            <i class="fa-solid fa-book-open text-lg"></i>
+                        </div>
+                        <p class="text-sm sm:text-base font-medium text-white text-left">
+                            “ทำทุกขั้นตอนให้ดีที่สุด แม้จะไม่มีใครเห็นตอนทำ”
+                        </p>
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#sop" class="px-6 py-3 rounded-xl bg-white text-swu-red font-bold shadow-lg hover:bg-slate-100 transition-all flex items-center gap-2">
+                            <span>อ่าน Statement of Purpose</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <a href="#activities" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-certificate"></i>
+                            <span>ดูเกียรติบัตรและผลงาน</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Student Portrait Frame & Key Stats -->
+                <div class="lg:col-span-5 relative flex flex-col items-center">
+                    <div class="relative w-64 sm:w-72 md:w-80">
+                        <!-- Decorative waves SVG -->
+                        <svg class="absolute -left-10 bottom-12 w-24 h-12 text-white/70 z-20 hidden sm:block" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="3">
+                            <path d="M0 10 Q 15 0, 30 10 T 60 10 T 90 10 T 120 10"/>
+                            <path d="M0 22 Q 15 12, 30 22 T 60 22 T 90 22 T 120 22"/>
+                            <path d="M0 34 Q 15 24, 30 34 T 60 34 T 90 34 T 120 34"/>
+                        </svg>
+
+                        <!-- Photo Frame -->
+                        <div class="relative rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl bg-gradient-to-b from-slate-200 to-slate-300 aspect-[3/4]">
+                            <img src="1.jpg" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x800/e2e8f0/8A080E?text=Thanawat+Nantanalin%0A(1.jpg)';" 
+                                 alt="นายฐานวัฒน์ นันต์ธนาลินต์" 
+                                 class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4 text-center">
+                                <span class="text-xs uppercase tracking-widest text-amber-300 font-bold block">Gifted Science-Math</span>
+                                <span class="text-sm font-semibold text-white">ร.ร.นวมินทราชินูทิศ เตรียมอุดมศึกษาน้อมเกล้า</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating GPAX Badge -->
+                        <div class="absolute -bottom-5 -right-4 sm:-right-6 bg-white text-slate-800 rounded-2xl p-3.5 shadow-xl border border-slate-100 flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-swu-red text-white flex items-center justify-center font-extrabold text-lg">
+                                3.68
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 font-semibold">GPAX (5 เทอม)</div>
+                                <div class="text-xs font-bold text-swu-red">วิทย์ 3.67 (36.5 นก.)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. STATEMENT OF PURPOSE SECTION (Page 2) -->
+    <section id="sop" class="py-16 md:py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-dot-pattern-red pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-swu-red font-bold text-sm uppercase tracking-wider mb-2">
+                        <span class="w-8 h-1 bg-swu-red rounded-full"></span>
+                        <span>แรงบันดาลใจและเป้าหมาย</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Statement of Purpose</h2>
+                    <div class="w-36 h-1.5 gold-bar rounded-full mt-3"></div>
+                </div>
+                <p class="text-slate-500 text-sm md:text-base max-w-md">
+                    ความมุ่งมั่นสู่เส้นทางวิทยาศาสตร์การแพทย์และการต่อยอดด้านนิติวิทยาศาสตร์เพื่อคืนความยุติธรรมสู่สังคม
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <!-- Left Column: Portrait & Key Highlights -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="relative rounded-3xl overflow-hidden bg-swu-grey/20 border-2 border-slate-200 shadow-lg p-3">
+                        <div class="rounded-2xl overflow-hidden aspect-[4/5] bg-slate-200">
+                            <img src="2.jpg" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/500x625/8E9399/FFFFFF?text=Thanawat+Profile%0A(2.jpg)';" 
+                                 alt="Thanawat Portrait" 
+                                 class="w-full h-full object-cover object-top">
+                        </div>
+                        <div class="mt-3 px-2 py-1 flex items-center justify-between text-xs font-semibold text-slate-600">
+                            <span><i class="fa-solid fa-microscope text-swu-red mr-1.5"></i>สายวิทยาศาสตร์สุขภาพ</span>
+                            <span>มศว (SWU)</span>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Pillars Card -->
+                    <div class="bg-swu-lightred border border-red-100 rounded-2xl p-5 space-y-3">
+                        <h3 class="font-bold text-swu-red flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye"></i> เป้าหมายสำคัญ
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-swu-red mt-1"></i>
+                                <span>ศึกษาต่อสาขาวิชา<strong>วิทยาศาสตร์การแพทย์</strong> คณะแพทยศาสตร์ มศว</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-swu-red mt-1"></i>
+                                <span>ต่อยอดเฉพาะทางด้าน<strong>นิติวิทยาศาสตร์ (Forensic Science)</strong> ในอนาคต</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-swu-red mt-1"></i>
+                                <span>ใช้หลักฐานทางวิทยาศาสตร์ที่แม่นยำค้นหาความจริงและคืนความยุติธรรม</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Full Essay Content from Page 2 -->
+                <div class="lg:col-span-8 bg-slate-50 rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200/80 shadow-sm relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-swu-red/15 absolute top-6 right-8"></i>
+                    <div class="font-body text-slate-700 text-base sm:text-lg leading-relaxed space-y-5 text-justify">
+                        <p class="indent-8">
+                            จากความชอบในรายวิชาชีววิทยาและเคมี และการได้เข้าร่วมโครงการ<strong>ค่ายสู่ฝันวันเป็นหมอ ครั้งที่ 31</strong> จัดโดยนิสิตคณะแพทยศาสตร์ มหาวิทยาลัยศรีนครินทรวิโรฒ รวมถึงประสบการณ์ลงพื้นที่จริงทั้งการเป็น<strong>อาสาสมัครในโรงพยาบาลรามาธิบดี</strong> และ<strong>อาสาสมัครมูลนิธิกู้ภัยร่มไทร</strong> ทำให้ผมได้เปิดมุมมองและเห็นการทำงานในสายวิทยาศาสตร์สุขภาพที่หลากหลายมากยิ่งขึ้น
+                        </p>
+                        <p class="indent-8">
+                            จุดเริ่มต้นสำคัญที่ทำให้เป้าหมายของผมชัดเจนขึ้น คือการได้เข้าอบรม<strong>ค่ายนิติวิทยาศาสตร์กับ รศ.นพ.สมิทธิ์ ศรีสนธิ์</strong> ซึ่งได้ถ่ายทอดกระบวนการทำงานจริงในห้องปฏิบัติการและงานนิติเวช ตั้งแต่การชันสูตรพลิกศพ การตรวจชิ้นเนื้อ การวิเคราะห์ทางนิติวิทยาศาสตร์ ไปจนถึงการหาสาเหตุการเสียชีวิต ประสบการณ์ครั้งนั้นทำให้ผมตัดสินใจที่จะศึกษาต่อใน <strong>“สาขาวิชาวิทยาศาสตร์การแพทย์”</strong> ของมหาวิทยาลัยศรีนครินทรวิโรฒ ผมเชื่อมั่นว่าหลักสูตรที่โดดเด่นของที่นี่ จะเปิดโอกาสให้ผมได้เรียนรู้เพิ่มทักษะเฉพาะทาง และอีกหนึ่งประเด็นหลัก ได้อยู่ที่บ้านกับครอบครัวและสะดวกต่อการเดินทางจากบ้านไปยัง มศว ซึ่งจะช่วยให้ผมจัดสรรเวลาและทุ่มเทให้กับการเรียนได้อย่างเต็มที่ ก่อนที่จะต่อยอดเฉพาะทางด้านนิติวิทยาศาสตร์ในอนาคต เพราะผมเชื่อว่าหลักฐานทางวิทยาศาสตร์ที่แม่นยำ จะเป็นกระบอกเสียงสำคัญในการค้นหาความจริงและคืนความยุติธรรมให้กับผู้เสียชีวิตครับ
+                        </p>
+                        <p class="indent-8">
+                            ผมเป็นคนให้ความสำคัญกับการตรงต่อเวลา ชอบเรียนรู้สิ่งใหม่ๆ และพร้อมปรับตัวให้เข้ากับความเปลี่ยนแปลงอยู่เสมอ เมื่อทำงานร่วมกับผู้อื่น พร้อมเปิดใจรับฟังความคิดเห็นที่แตกต่าง ตั้งใจทำหน้าที่ ที่ได้รับมอบหมายให้ดีที่สุด และซักถามเมื่อเกิดข้อสงสัยเพื่อป้องกันความผิดพลาด สำหรับก้าวแรกในฐานะนิสิตของมหาวิทยาลัยศรีนครินทรวิโรฒ คือ การเรียนรู้วัฒนธรรมในรั้วมหาวิทยาลัย จากรุ่นพี่และคณาจารย์
+                        </p>
+                        <p class="indent-8 font-medium text-slate-900">
+                            ผมเชื่อมั่นอย่างยิ่งว่าความมุ่งมั่นทั้งกายและใจที่พร้อมสำหรับในการเรียนรู้พัฒนาทักษะวิชาชีพ, การทำกิจกรรม, การนำเสนอ การสื่อสาร, การทำงานเป็นทีม และการพัฒนาตนเองอย่างต่อเนื่อง จะเป็นรากฐานสำคัญที่ทำให้ประสบความสำเร็จในหลักสูตรนี้ เพื่อกลับมาเป็นกำลังสำคัญในการช่วยเหลือสังคมต่อไปครับ
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. COMPETENCY PROFILE SECTION (Page 3) -->
+    <section id="profile" class="py-16 md:py-24 bg-slate-100 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Banner matching Page 3 -->
+            <div class="bg-gradient-to-r from-swu-red to-swu-darkred rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-10 relative overflow-hidden">
+                <div class="absolute inset-0 bg-dot-pattern opacity-25 pointer-events-none"></div>
+                <div class="relative flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <span class="text-amber-300 font-bold tracking-wider uppercase text-sm">Competency Profile</span>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold mt-1">นายฐานวัฒน์ นันต์ธนาลินต์</h2>
+                        <p class="text-white/85 font-medium tracking-wide">THANAWAT NANTANALIN</p>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-3.5 text-center md:text-right">
+                        <p class="font-bold text-base sm:text-lg">โรงเรียนนวมินทราชินูทิศ เตรียมอุดมศึกษาน้อมเกล้า</p>
+                        <p class="text-amber-300 text-sm font-semibold">มัธยมศึกษาปีที่ 6 แผนการเรียน วิทย์-คณิต (Gifted)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Cards: Personal Info, Health, Skills -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1: ข้อมูลทั่วไป (General Information) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-swu-lightred text-swu-red flex items-center justify-center">
+                            <i class="fa-solid fa-user text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">ข้อมูลทั่วไป</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-sm sm:text-base">
+                        <li class="flex justify-between gap-2">
+                            <span class="text-slate-500 font-medium">ชื่อ-นามสกุล :</span>
+                            <span class="font-semibold text-slate-900 text-right">นายฐานวัฒน์ นันต์ธนาลินต์</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span class="text-slate-500 font-medium">ชื่อเล่น :</span>
+                            <span class="font-semibold text-swu-red">ผิงผิง</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span class="text-slate-500 font-medium">วันเกิด :</span>
+                            <span class="font-semibold text-slate-900">28 มกราคม 2552</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span class="text-slate-500 font-medium">อายุ :</span>
+                            <span class="font-semibold text-slate-900">17 ปี</span>
+                        </li>
+                        <li class="pt-2 border-t border-slate-100">
+                            <span class="text-slate-500 font-medium block mb-1.5">งานอดิเรก :</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium"><i class="fa-solid fa-music text-swu-red mr-1"></i>เล่นดนตรี (เปียโน)</span>
+                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium"><i class="fa-solid fa-headphones text-swu-red mr-1"></i>ฟังเพลงยุค 90s</span>
+                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium"><i class="fa-solid fa-book text-swu-red mr-1"></i>อ่านนวนิยาย (สามก๊ก, รามเกียรติ์)</span>
+                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium"><i class="fa-solid fa-chess text-swu-red mr-1"></i>บอร์ดเกมวางแผน & สืบสวน</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: สุขภาพ (Health - Physical & Mental) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i class="fa-solid fa-heart-pulse text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900">สุขภาพ (Health)</h3>
+                        </div>
+                        <div class="space-y-4 text-sm sm:text-base">
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                                <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> ด้านร่างกาย
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    สุขภาพร่างกายแข็งแรงสมบูรณ์ดี ไม่มีโรคประจำตัวที่เป็นอุปสรรคต่อการศึกษาหรือการทำงาน ดูแลตัวเองสม่ำเสมอด้วยการพักผ่อนที่เพียงพอและการออกกำลังกาย
+                                </p>
+                            </div>
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                                <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-sky-500"></span> ด้านจิตใจ
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    มีสุขภาพจิตที่ดี เป็นคนยืดหยุ่นทางความคิด สามารถบริหารจัดการความเครียดภายใต้ความกดดันได้ดี และมีทัศนคติที่ดีต่อการทำงานร่วมกับผู้อื่น
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>คติประจำตัว:</span>
+                        <span class="font-semibold text-swu-red">“ทำทุกขั้นตอนให้ดีที่สุด แม้จะไม่มีใครเห็นตอนทำ”</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: ทักษะการทำงาน (Hard Skill & Soft Skill) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-dna text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">ทักษะการทำงาน</h3>
+                    </div>
+
+                    <!-- Hard Skills -->
+                    <div class="mb-5">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-swu-red text-white text-xs font-bold mb-2.5">Hard Skill</span>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2.5 bg-swu-lightred/70 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800">
+                                <i class="fa-solid fa-flask-vial text-swu-red"></i>
+                                <span>มีความถนัดวิชาชีววิทยา และเคมี</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-swu-lightred/70 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800">
+                                <i class="fa-solid fa-stethoscope text-swu-red"></i>
+                                <span>พื้นฐานวิทยาศาสตร์การแพทย์</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soft Skills -->
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold mb-2.5">Soft Skill</span>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                <span>มีความเป็นผู้นำ และเป็นผู้ฟังที่ดี</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                <span>ใช้หลักวิทยาศาสตร์ในการคิดวิเคราะห์</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                <span>สามารถทำงานเป็นทีม และภายใต้ความกดดันได้ดี</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                <span>มีความยืดหยุ่น พร้อมยอมรับการเปลี่ยนแปลงเสมอ</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-600 mt-1"></i>
+                                <span>สื่อสารกับผู้อื่น และนำเสนอได้อย่างมีประสิทธิภาพ</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TRANSCRIPT SECTION (Page 4 - ปพ.1) -->
+    <section id="transcript" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-swu-red font-bold text-sm uppercase tracking-wider mb-2">
+                        <span class="w-8 h-1 bg-swu-red rounded-full"></span>
+                        <span>Academic Performance</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Transcript ระเบียนแสดงผลการเรียน (ปพ.1)</h2>
+                    <div class="w-36 h-1.5 gold-bar rounded-full mt-3"></div>
+                </div>
+                <div class="flex items-center gap-3 bg-swu-lightred border border-red-100 px-4 py-2.5 rounded-2xl">
+                    <span class="text-sm font-medium text-slate-700">ผลการเรียนเฉลี่ยสะสม 5 เทอม (GPAX)</span>
+                    <span class="text-2xl font-extrabold text-swu-red">3.68</span>
+                </div>
+            </div>
+
+            <!-- Key Subject Group Highlight Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10">
+                <div class="bg-gradient-to-br from-swu-red to-swu-darkred text-white rounded-2xl p-5 shadow-md">
+                    <div class="text-white/80 text-xs sm:text-sm font-medium">GPAX รวม 5 ภาคเรียน</div>
+                    <div class="text-3xl sm:text-4xl font-extrabold mt-1">3.68</div>
+                    <div class="text-xs text-amber-300 mt-2 font-medium">หน่วยกิตรวม 86.0 หน่วยกิต</div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                    <div class="text-slate-500 text-xs sm:text-sm font-semibold">หมวดวิทยาศาสตร์และเทคโนโลยี</div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">3.67</div>
+                    <div class="text-xs text-swu-red mt-2 font-semibold">จำนวน 36.5 หน่วยกิต</div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                    <div class="text-slate-500 text-xs sm:text-sm font-semibold">หมวดคณิตศาสตร์</div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">3.33</div>
+                    <div class="text-xs text-slate-600 mt-2 font-medium">จำนวน 15.0 หน่วยกิต</div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                    <div class="text-slate-500 text-xs sm:text-sm font-semibold">หมวดภาษาต่างประเทศ</div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">3.43</div>
+                    <div class="text-xs text-slate-600 mt-2 font-medium">จำนวน 7.5 หน่วยกิต</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Complete Subject Breakdown Table from Page 4 -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-bold text-base sm:text-lg">สรุปผลการเรียนรายกลุ่มสาระการเรียนรู้ (5 ภาคเรียน)</h3>
+                        <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full">รวม 86.0 นก.</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm border-b border-slate-200">
+                                    <th class="py-3.5 px-4 sm:px-6 font-bold">กลุ่มสาระการเรียนรู้ / การศึกษาค้นคว้าด้วยตนเอง</th>
+                                    <th class="py-3.5 px-3 text-center font-bold">หน่วยกิตรวม</th>
+                                    <th class="py-3.5 px-4 sm:px-6 text-center font-bold">ผลการเรียนเฉลี่ย</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm sm:text-base">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 sm:px-6 font-medium text-slate-800">ภาษาไทย</td>
+                                    <td class="py-3 px-3 text-center text-slate-600">5.0</td>
+                                    <td class="py-3 px-4 sm:px-6 text-center font-bold text-emerald-600">4.00</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 sm:px-6 font-medium text-slate-800">คณิตศาสตร์</td>
+                                    <td class="py-3 px-3 text-center text-slate-600">15.0</td>
+                                    <td class="py-3 px-4 sm:px-6 text-center font-bold text-slate-800">3.33</td>
+                                </tr>
+                                <tr class="bg-swu-lightred/60 hover:bg-swu-lightred">
+                                    <td class="py-3 px-4 sm:px-6 font-bold text-swu-red">วิทยาศาสตร์และเทคโนโลยี</td>
+                                    <td class="py-3 px-3 text-center font-bold text-swu-red">36.5</td>
+                                    <td class="py-3 px-4 sm:px-6 text-center font-extrabold text-swu-red">3.67</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 sm:px-6 font-medium text-slate-800">สังคมศึกษา ศาสนา และวัฒนธรรม</td>
+                                    <td class="py-3 px-3 text-center text-slate-600">11.0</td>
+                                    <td class="py-3 px-4 sm:px-6 text-center font-bold text-slate-800">3.93</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 sm:px-6 font-medium text-slate-800">สุขศึกษาและพลศึกษา</td>
+                                    <td class="py-3 px-3 text-center text-slate-600">5.0</td>
+                                    <td class="py-3 px-4 sm:px-6 text-center font-bold text-emerald-600">4.00</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 sm:px-6 font-medium text-slate-800">ศิลปะ</td>
+                                    <td class="py-3 px-3 text-center text-slate-600">2.5</td>
+                                    <td class="py-3 px-4 sm:px-6 text-center font-bold text-emerald-600">4.00</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 sm:px-6 font-medium text-slate-800">การงานอาชีพ</td>
+                                    <td class="py-3 px-3 text-center text-slate-600">1.5</td>
+                                    <td class="py-3 px-4 sm:px-6 text-center font-bold text-emerald-600">4.00</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 sm:px-6 font-medium text-slate-800">ภาษาต่างประเทศ</td>
+                                    <td class="py-3 px-3 text-center text-slate-600">7.5</td>
+                                    <td class="py-3 px-4 sm:px-6 text-center font-bold text-slate-800">3.43</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 sm:px-6 font-medium text-slate-800">การศึกษาค้นคว้าด้วยตนเอง (IS)</td>
+                                    <td class="py-3 px-3 text-center text-slate-600">2.0</td>
+                                    <td class="py-3 px-4 sm:px-6 text-center font-bold text-emerald-600">4.00</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-slate-900 text-white font-bold">
+                                    <td class="py-4 px-4 sm:px-6">ผลการเรียนเฉลี่ยตลอดหลักสูตร (5 ภาคเรียน)</td>
+                                    <td class="py-4 px-3 text-center text-amber-300">86.0</td>
+                                    <td class="py-4 px-4 sm:px-6 text-center text-xl text-amber-300">3.68</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right: Transcript Document Preview Card -->
+                <div class="lg:col-span-5 bg-slate-50 rounded-3xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-file-lines text-swu-red mr-2"></i>เอกสาร ปพ.1 ฉบับจริง</span>
+                        <button onclick="openLightbox('4.jpg', 'ระเบียนแสดงผลการเรียน (ปพ.1) - นายฐานวัฒน์ นันต์ธนาลินต์')" class="text-xs font-semibold text-swu-red hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> คลิกเพื่อขยายดู
+                        </button>
+                    </div>
+                    <div onclick="openLightbox('4.jpg', 'ระเบียนแสดงผลการเรียน (ปพ.1) - นายฐานวัฒน์ นันต์ธนาลินต์')" class="cursor-pointer group relative rounded-2xl overflow-hidden border border-slate-200 bg-white aspect-[3/4]">
+                        <img src="4.jpg" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x800/f8fafc/334155?text=Transcript+%E0%B8%9B%E0%B8%9E.1%0A(4.jpg)';" 
+                             alt="ระเบียนแสดงผลการเรียน ปพ.1" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 bg-white text-slate-900 px-4 py-2 rounded-full text-xs font-bold shadow-lg transition-opacity">
+                                <i class="fa-solid fa-expand mr-1.5 text-swu-red"></i>ขยายดูเอกสาร ปพ.1
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ACTIVITIES & WORKSHOPS SECTION (Pages 5, 6, 7, 8) -->
+    <section id="activities" class="py-16 md:py-24 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-swu-red font-bold text-sm uppercase tracking-wider mb-2">
+                        <span class="w-8 h-1 bg-swu-red rounded-full"></span>
+                        <span>Academic Camps & Workshops</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Activity กิจกรรมและค่ายวิชาการ</h2>
+                    <div class="w-36 h-1.5 gold-bar rounded-full mt-3"></div>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="activity-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-swu-red text-white shadow-sm transition-all">ทั้งหมด (10)</button>
+                    <button data-filter="medical" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-200 transition-all">การแพทย์ & กายวิภาค</button>
+                    <button data-filter="lab" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-200 transition-all">นิติเวช & เทคนิคการแพทย์</button>
+                    <button data-filter="general" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-200 transition-all">ค่ายวิชาการ & ทักษะอื่นๆ</button>
+                </div>
+            </div>
+
+            <!-- Activities Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" id="activities-grid">
+
+                <!-- Activity 1: ค่ายสู่ฝันวันเป็นหมอ ครั้งที่ 31 มศว (Page 5 Top) -->
+                <article data-category="medical" class="activity-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition-all flex flex-col">
+                    <div onclick="openLightbox('5.jpg', 'ค่ายสู่ฝันวันเป็นหมอ ครั้งที่ 31 - คณะแพทยศาสตร์ มศว')" class="cursor-pointer relative h-56 sm:h-64 bg-slate-200 overflow-hidden group">
+                        <img src="5.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/B90E16/FFFFFF?text=SWU+Med+Camp+31';" alt="ค่ายสู่ฝันวันเป็นหมอ ครั้งที่ 31" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-swu-red text-white text-xs font-bold px-3 py-1 rounded-full shadow">Highlight • มศว</span>
+                        <span class="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-expand mr-1"></i>ดูภาพกิจกรรม</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start gap-3 mb-2">
+                                <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                <div>
+                                    <h3 class="font-bold text-lg sm:text-xl text-slate-900">ค่ายสู่ฝันวันเป็นหมอ ครั้งที่ 31</h3>
+                                    <p class="text-sm font-semibold text-swu-red">คณะแพทยศาสตร์ มหาวิทยาลัยศรีนครินทรวิโรฒ</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-3"><i class="fa-regular fa-calendar mr-1.5"></i>วันที่ 31 มกราคม - 1 กุมภาพันธ์ 2569</p>
+                            <p class="text-sm text-slate-600 leading-relaxed font-body">
+                                จุดเปลี่ยนครั้งสำคัญที่ช่วยเปิดมุมมองภาพจริงของการเป็นนิสิตแพทย์ ทั้งภาคทฤษฎีและภาคปฏิบัติ เรียนรู้การทำหัตถการเบื้องต้น เช่น <strong>การทำคลอด การสอดท่อช่วยหายใจ การเจาะน้ำไขสันหลัง</strong> ได้สัมผัสถึงความเสียสละ ความอดทน และความรับผิดชอบของแพทย์ต่อผู้ป่วยและสังคม
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Activity 2: กายวิภาคศาสตร์ มหาวิทยาลัยมหิดล (Page 5 Bottom) -->
+                <article data-category="medical" class="activity-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition-all flex flex-col">
+                    <div onclick="openLightbox('5.jpg', 'อบรมกายวิภาคศาสตร์ - คณะวิทยาศาสตร์ มหาวิทยาลัยมหิดล')" class="cursor-pointer relative h-56 sm:h-64 bg-slate-200 overflow-hidden group">
+                        <img src="5.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/0F172A/FFFFFF?text=Anatomy+Mahidol+University';" alt="กายวิภาคศาสตร์ มหาวิทยาลัยมหิดล" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Anatomy Lab</span>
+                        <span class="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-expand mr-1"></i>ดูภาพกิจกรรม</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start gap-3 mb-2">
+                                <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                <div>
+                                    <h3 class="font-bold text-lg sm:text-xl text-slate-900">อบรมกายวิภาคศาสตร์ (Anatomy)</h3>
+                                    <p class="text-sm font-semibold text-sky-700">ภาควิชากายวิภาคศาสตร์ คณะวิทยาศาสตร์ มหาวิทยาลัยมหิดล</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-3"><i class="fa-regular fa-calendar mr-1.5"></i>วันที่ 27 มิถุนายน 2569 (6 ชั่วโมง)</p>
+                            <p class="text-sm text-slate-600 leading-relaxed font-body">
+                                เข้าร่วมโครงการเสริมสร้างความรู้ทางกายวิภาคศาสตร์แก่เยาวชน เรียนรู้โครงสร้างและระบบภายในร่างกายของ<strong>อาจารย์ใหญ่</strong> และฝึกทักษะการวินิจฉัยโรคจากโครงสร้างทางกายวิภาคจริง
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Activity 3: PYH MED Camp โรงพยาบาลปิยะเวท (Page 6 Top) -->
+                <article data-category="medical" class="activity-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition-all flex flex-col">
+                    <div onclick="openLightbox('6.jpg', 'PYH MED Camp รุ่นที่ 1/2569 - โรงพยาบาลปิยะเวท')" class="cursor-pointer relative h-56 sm:h-64 bg-slate-200 overflow-hidden group">
+                        <img src="6.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/0284C7/FFFFFF?text=PYH+MED+Camp';" alt="PYH MED Camp โรงพยาบาลปิยะเวท" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-cyan-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Hospital Experience</span>
+                        <span class="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-expand mr-1"></i>ดูภาพกิจกรรม</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start gap-3 mb-2">
+                                <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                <div>
+                                    <h3 class="font-bold text-lg sm:text-xl text-slate-900">PYH MED Camp รุ่นที่ 1/2569</h3>
+                                    <p class="text-sm font-semibold text-cyan-700">โรงพยาบาลปิยะเวท (Piyavate Hospital)</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-3"><i class="fa-regular fa-calendar mr-1.5"></i>วันที่ 2 เมษายน 2569</p>
+                            <p class="text-sm text-slate-600 leading-relaxed font-body">
+                                ศึกษาดูงานระบบสาธารณสุขผ่านแผนกสำคัญ ทั้ง<strong>แผนกฉุกเฉิน แผนกกายภาพบำบัด ศูนย์การแพทย์มะเร็งและรังสีรักษา</strong> พร้อมฝึกปฏิบัติทักษะการรักษาพยาบาลเบื้องต้น เช่น การห้ามเลือด การดามกระดูกคอและแขน
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Activity 4: ห้องเรียนจำลองนิติเวชศาสตร์ สถาบันการแพทย์จักรีนฤบดินทร์ (Page 6 Bottom) -->
+                <article data-category="lab" class="activity-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition-all flex flex-col">
+                    <div onclick="openLightbox('6.jpg', 'ห้องเรียนจำลองนิติเวชศาสตร์ - สถาบันการแพทย์จักรีนฤบดินทร์')" class="cursor-pointer relative h-56 sm:h-64 bg-slate-200 overflow-hidden group">
+                        <img src="6.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/059669/FFFFFF?text=Forensic+Medicine+CNMI';" alt="ห้องเรียนจำลองนิติเวชศาสตร์" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Forensic Medicine</span>
+                        <span class="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-expand mr-1"></i>ดูภาพกิจกรรม</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start gap-3 mb-2">
+                                <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                <div>
+                                    <h3 class="font-bold text-lg sm:text-xl text-slate-900">ห้องเรียนจำลองนิติเวชศาสตร์ รุ่นที่ 5</h3>
+                                    <p class="text-sm font-semibold text-emerald-700">สถาบันการแพทย์จักรีนฤบดินทร์ คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-3"><i class="fa-regular fa-calendar mr-1.5"></i>วันที่ 30 มีนาคม 2567 (วิทยากร: ผศ.นพ.สมิทธิ์ ศรีสนธิ์)</p>
+                            <p class="text-sm text-slate-600 leading-relaxed font-body">
+                                เข้ารับชมการทำงานจริงภายใน<strong>ห้องดับจิต</strong> และเรียนรู้กระบวนการทำงานของแพทย์นิติเวชศาสตร์ ได้ชม<strong>การชันสูตรพลิกศพจริง</strong> ศึกษาลักษณะอวัยวะภายในส่วนต่างๆ ของร่างกายมนุษย์และความรู้ทางชีววิทยาเบื้องต้น
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Activity 5: DNA detection using biochemistry (Page 7 Top) -->
+                <article data-category="lab" class="activity-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition-all flex flex-col">
+                    <div onclick="openLightbox('7.jpg', 'DNA detection using biochemistry and molecular biology techniques - มหาวิทยาลัยมหิดล')" class="cursor-pointer relative h-56 sm:h-64 bg-slate-200 overflow-hidden group">
+                        <img src="7.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/0D9488/FFFFFF?text=DNA+Detection+Mahidol';" alt="DNA detection workshop" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-teal-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Molecular Biology</span>
+                        <span class="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-expand mr-1"></i>ดูเกียรติบัตร</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start gap-3 mb-2">
+                                <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900">DNA detection using biochemistry & molecular biology</h3>
+                                    <p class="text-sm font-semibold text-teal-700">ภาควิชาชีวเคมี คณะวิทยาศาสตร์ มหาวิทยาลัยมหิดล</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-3"><i class="fa-regular fa-calendar mr-1.5"></i>Open House มหาวิทยาลัยมหิดล</p>
+                            <p class="text-sm text-slate-600 leading-relaxed font-body">
+                                เข้าร่วมปฏิบัติการตรวจวิเคราะห์ DNA ด้วยเทคนิคทางชีวเคมีและอณูชีววิทยา เรียนรู้กระบวนการตรวจเชื้อและบทบาทหน้าที่ของนักวิทยาศาสตร์การแพทย์และนักเทคนิคการแพทย์
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Activity 6: เทคนิคการแพทย์ RHYTHM (Page 7 Bottom) -->
+                <article data-category="lab" class="activity-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition-all flex flex-col">
+                    <div onclick="openLightbox('7.jpg', 'โครงการอบรมเทคนิคการแพทย์ - RHYTHM Experiential Learning Center')" class="cursor-pointer relative h-56 sm:h-64 bg-slate-200 overflow-hidden group">
+                        <img src="7.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/1E3A8A/FFFFFF?text=Medical+Technology+RHYTHM';" alt="เทคนิคการแพทย์ RHYTHM" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-indigo-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Medical Tech</span>
+                        <span class="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-expand mr-1"></i>ดูเกียรติบัตร</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start gap-3 mb-2">
+                                <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900">โครงการอบรมเชิงปฏิบัติการ “เทคนิคการแพทย์”</h3>
+                                    <p class="text-sm font-semibold text-indigo-700">RHYTHM Experiential Learning Center</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-3"><i class="fa-regular fa-calendar mr-1.5"></i>วันที่ 28 มิถุนายน 2568</p>
+                            <p class="text-sm text-slate-600 leading-relaxed font-body">
+                                เข้าร่วมอบรมเรียนรู้เกี่ยวกับการตรวจเชื้อทางห้องปฏิบัติการและการวิเคราะห์ผลทางคลินิก เข้าใจบทบาทหน้าที่สำคัญของนักเทคนิคการแพทย์ในทีมบุคลากรทางการแพทย์
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Activity 7-10 Combined in Clean Sub-Cards from Page 8 -->
+                <article data-category="general" class="activity-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition-all flex flex-col">
+                    <div onclick="openLightbox('8.jpg', 'ค่ายคณิตศาสตร์ & ค่ายวิทยาศาสตร์ทางทะเลและการอนุรักษ์')" class="cursor-pointer relative h-56 sm:h-64 bg-slate-200 overflow-hidden group">
+                        <img src="8.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/EA580C/FFFFFF?text=Math+%26+Marine+Science+Camps';" alt="ค่ายคณิตศาสตร์และวิทยาศาสตร์ทางทะเล" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Leadership & Science</span>
+                        <span class="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-expand mr-1"></i>ดูภาพกิจกรรม</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">สตาฟกิจกรรมค่ายคณิตศาสตร์</h3>
+                                <span class="text-xs text-slate-500">10 ต.ค. 2568</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1 font-body">เป็นสตาฟกิจกรรมคอยดูแลช่วยเหลือน้องๆ ภายในค่าย เสริมสร้างทักษะภาวะผู้นำและการทำงานร่วมกัน</p>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">ค่ายวิทยาศาสตร์ทางทะเลและการอนุรักษ์</h3>
+                                <span class="text-xs text-slate-500">26-27 ก.ค. 2568</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1 font-body">เรียนรู้เกี่ยวกับระบบนิเวศปะการัง สิ่งมีชีวิตในทะเล และแนวทางการอนุรักษ์ทรัพยากรธรรมชาติทางทะเล</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-category="general" class="activity-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition-all flex flex-col">
+                    <div onclick="openLightbox('8.jpg', 'จิตอาสาวันแม่ & สอบวัดผลเปียโนเกรด 1 Trinity College London')" class="cursor-pointer relative h-56 sm:h-64 bg-slate-200 overflow-hidden group">
+                        <img src="8.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/4F46E5/FFFFFF?text=Volunteer+%26+Trinity+Piano+Grade+1';" alt="จิตอาสาและเปียโน Trinity College London" class="w-full h-full object-cover object-bottom group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-purple-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Music & Community</span>
+                        <span class="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full"><i class="fa-solid fa-expand mr-1"></i>ดูภาพกิจกรรม</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">จิตอาสาเก็บขยะ วันแม่แห่งชาติ</h3>
+                                <span class="text-xs text-slate-500">12 ส.ค. 2567</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1 font-body">ร่วมกับเพื่อนๆ เก็บขยะและแจกน้ำดื่มให้ผู้เข้าร่วมกิจกรรม ณ โรงเรียนนวมินทราชินูทิศ เตรียมอุดมศึกษาน้อมเกล้า</p>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base sm:text-lg text-slate-900">Trinity College London (Piano Grade 1)</h3>
+                                <span class="text-xs text-slate-500">1 มิ.ย. 2569</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1 font-body">สอบวัดผลเปียโนเกรด 1 ฝึกฝนความใจเย็น สมาธิ ความรอบคอบ และใช้ดนตรีในการผ่อนคลายอย่างสร้างสรรค์</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. VOLUNTEER WORK SECTION (Pages 9 & 10 - Work จิตอาสา) -->
+    <section id="volunteer" class="py-16 md:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-swu-red font-bold text-sm uppercase tracking-wider mb-2">
+                        <span class="w-8 h-1 bg-swu-red rounded-full"></span>
+                        <span>Volunteer & Clinical Fieldwork</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Work จิตอาสาและประสบการณ์ภาคสนาม</h2>
+                    <div class="w-36 h-1.5 gold-bar rounded-full mt-3"></div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-2xl text-center">
+                        <span class="block text-xl font-extrabold text-amber-400">136+ ชม.</span>
+                        <span class="text-xs text-slate-300">ชั่วโมงจิตอาสาทางการแพทย์</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-10">
+                <!-- Volunteer 1: โรงพยาบาลรามาธิบดี (Page 9) -->
+                <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200 shadow-sm">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5">
+                            <div onclick="openLightbox('9.jpg', 'จิตอาสาโรงพยาบาลรามาธิบดี - ระยะเวลา 24 ชั่วโมง')" class="cursor-pointer group relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md aspect-[3/4]">
+                                <img src="9.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x800/065F46/FFFFFF?text=Ramathibodi+Hospital+Volunteer';" alt="จิตอาสาโรงพยาบาลรามาธิบดี" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                                    <span class="opacity-0 group-hover:opacity-100 bg-white text-slate-900 px-4 py-2 rounded-full text-xs font-bold shadow-lg">
+                                        <i class="fa-solid fa-expand mr-1.5 text-swu-red"></i>ดูเกียรติบัตรและภาพปฏิบัติงาน
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow"><i class="fa-solid fa-hospital-user"></i></span>
+                                    <div>
+                                        <h3 class="text-2xl font-extrabold text-slate-900">โรงพยาบาลรามาธิบดี</h3>
+                                        <p class="text-sm font-semibold text-emerald-700">คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี มหาวิทยาลัยมหิดล</p>
+                                    </div>
+                                </div>
+                                <span class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-sm font-bold">ระยะเวลา 24 ชั่วโมง</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                                    <h4 class="font-bold text-slate-900 text-sm mb-1.5 flex items-center gap-2">
+                                        <i class="fa-solid fa-weight-scale text-swu-red"></i> จุดคัดกรองและบริหารจัดการคิว
+                                    </h4>
+                                    <p class="text-sm text-slate-600 font-body leading-relaxed">
+                                        รับหน้าที่วัดส่วนสูง ชั่งน้ำหนัก เรียนรู้การทำงานหน้างานที่เป็นระบบขั้นตอน ช่วยบริหารจัดการคิวลดระยะเวลารอคอย และได้ช่วยเหลือคนไข้และผู้สูงอายุอย่างใกล้ชิด
+                                    </p>
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                                    <h4 class="font-bold text-slate-900 text-sm mb-1.5 flex items-center gap-2">
+                                        <i class="fa-solid fa-folder-open text-swu-red"></i> จัดเรียงและส่งเอกสารเวชระเบียน
+                                    </h4>
+                                    <p class="text-sm text-slate-600 font-body leading-relaxed">
+                                        จัดเรียงและส่งเอกสารคนไข้ให้กับแพทย์เพื่อเตรียมการรักษา ฝึกความละเอียดรอบคอบและการตรวจทานเอกสารให้ถูกต้องครบถ้วนเพื่อลดความผิดพลาดในการทำงาน
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/80 border-l-4 border-emerald-600 p-4 rounded-r-xl text-sm text-slate-700 italic">
+                                “แม้จะเป็นเพียงงานที่รับผิดชอบเล็กน้อย แต่ผมได้รับประสบการณ์เรียนรู้การทำงานหน้างานที่เป็นระบบขั้นตอน และได้มีโอกาสช่วยเหลือคนไข้และผู้สูงอายุ ทำให้รู้สึกใจฟู”
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Volunteer 2: มูลนิธิกู้ภัยร่มไทร (Page 10) -->
+                <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200 shadow-sm">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-5 order-2 lg:order-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-full bg-swu-red text-white flex items-center justify-center shadow"><i class="fa-solid fa-truck-medical"></i></span>
+                                    <div>
+                                        <h3 class="text-2xl font-extrabold text-slate-900">มูลนิธิกู้ภัยร่มไทร</h3>
+                                        <p class="text-sm font-semibold text-swu-red">ฝึกประสบการณ์ด้านฉุกเฉินการแพทย์ (EMS) • BLS / CPR / AED</p>
+                                    </div>
+                                </div>
+                                <span class="px-4 py-1.5 rounded-full bg-swu-lightred text-swu-red border border-red-200 text-sm font-bold">112 ชั่วโมง • 20-25 เคส</span>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-slate-700 font-body leading-relaxed">
+                                ปฏิบัติหน้าที่อาสาสมัครกู้ภัยร่มไทร ระยะเวลา <strong>112 ชั่วโมง (จำนวน 20-25 เคส)</strong> ได้รับประสบการณ์ตรงในการช่วยเหลือผู้ป่วยในสถานการณ์ฉุกเฉินจริง ทั้งภาคทฤษฎีและการลงพื้นที่ปฏิบัติงานร่วมกับเจ้าหน้าที่กู้ชีพ:
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                                    <h4 class="font-bold text-slate-900 text-sm mb-1.5 flex items-center gap-2">
+                                        <i class="fa-solid fa-heart-circle-check text-swu-red"></i> เคสผู้ป่วยสูงอายุและผู้ป่วยติดเตียง
+                                    </h4>
+                                    <p class="text-sm text-slate-600 font-body leading-relaxed">
+                                        วัดความดันโลหิต วัดระดับออกซิเจนในเลือด (SpO2) และจดบันทึกสัญญาณชีพ สะท้อนให้เห็นถึงความสำคัญของการดูแลผู้สูงอายุที่มีโรคประจำตัวและอาศัยอยู่ตามลำพัง
+                                    </p>
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                                    <h4 class="font-bold text-slate-900 text-sm mb-1.5 flex items-center gap-2">
+                                        <i class="fa-solid fa-kit-medical text-swu-red"></i> เคสอุบัติเหตุจราจรและปฐมพยาบาล
+                                    </h4>
+                                    <p class="text-sm text-slate-600 font-body leading-relaxed">
+                                        ล้างแผล ปฐมพยาบาลเบื้องต้น และปฏิบัติตามคำแนะนำของพี่กู้ภัยอย่างเคร่งครัด ฝึกความใจเย็น ความรอบคอบ และความรับผิดชอบในนาทีชีวิต
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 order-1 lg:order-2">
+                            <div onclick="openLightbox('10.jpg', 'อาสาสมัครมูลนิธิกู้ภัยร่มไทร - 112 ชั่วโมง (20-25 เคส)')" class="cursor-pointer group relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md aspect-[3/4]">
+                                <img src="10.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x800/B90E16/FFFFFF?text=Romsai+Rescue+Foundation%0A112+Hours';" alt="อาสาสมัครมูลนิธิกู้ภัยร่มไทร" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                                    <span class="opacity-0 group-hover:opacity-100 bg-white text-slate-900 px-4 py-2 rounded-full text-xs font-bold shadow-lg">
+                                        <i class="fa-solid fa-expand mr-1.5 text-swu-red"></i>ดูเกียรติบัตรและภาพปฏิบัติงานจริง
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT & FOOTER SECTION -->
+    <footer id="contact" class="bg-slate-900 text-white pt-16 pb-10 relative overflow-hidden">
+        <div class="absolute inset-0 bg-dot-pattern opacity-10 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <!-- Brand & Bio -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-swu-red flex items-center justify-center text-white font-extrabold text-xl shadow-lg">
+                            SWU
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">นายฐานวัฒน์ นันต์ธนาลินต์</h3>
+                            <p class="text-sm text-slate-400">คณะแพทยศาสตร์ สาขาวิชาวิทยาศาสตร์การแพทย์ มศว</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        “ทำทุกขั้นตอนให้ดีที่สุด แม้จะไม่มีใครเห็นตอนทำ” — ขอบพระคุณคณะกรรมการทุกท่านที่สละเวลาพิจารณาแฟ้มสะสมผลงานฉบับนี้ครับ
+                    </p>
+                    <div class="pt-2">
+                        <a href="https://pingthanawat.github.io/swu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-amber-400 hover:text-amber-300">
+                            <i class="fa-solid fa-globe"></i> แกลเลอรีรูปภาพกิจกรรมเพิ่มเติม: pingthanawat.github.io/swu
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Details from Page 3 -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="text-base font-bold text-white uppercase tracking-wider mb-3">ช่องทางการติดต่อ</h4>
+                    <div class="flex items-center justify-between bg-slate-800/80 px-4 py-3 rounded-xl border border-slate-700/70">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-swu-red"></i>
+                            <span class="text-sm font-medium">092-494-4962</span>
+                        </div>
+                        <button onclick="copyText('092-494-4962', 'คัดลอกเบอร์โทรศัพท์แล้ว')" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-700">คัดลอก</button>
+                    </div>
+                    <div class="flex items-center justify-between bg-slate-800/80 px-4 py-3 rounded-xl border border-slate-700/70">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <i class="fa-solid fa-envelope text-swu-red"></i>
+                            <span class="text-sm font-medium truncate">PingthanawatN@gmail.com</span>
+                        </div>
+                        <button onclick="copyText('PingthanawatN@gmail.com', 'คัดลอกอีเมลแล้ว')" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-700 flex-shrink-0">คัดลอก</button>
+                    </div>
+                    <div class="flex items-center justify-between bg-slate-800/80 px-4 py-3 rounded-xl border border-slate-700/70">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-line text-emerald-400 text-lg"></i>
+                            <span class="text-sm font-medium">Line: pingpreepramote</span>
+                        </div>
+                        <button onclick="copyText('pingpreepramote', 'คัดลอก Line ID แล้ว')" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-700">คัดลอก</button>
+                    </div>
+                </div>
+
+                <!-- Address from Page 3 -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-base font-bold text-white uppercase tracking-wider mb-3">ที่อยู่ - ภูมิลำเนา</h4>
+                    <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60 text-sm text-slate-300 space-y-1.5 leading-relaxed">
+                        <p class="font-semibold text-white"><i class="fa-solid fa-location-dot text-swu-red mr-2"></i>กรุงเทพมหานคร</p>
+                        <p>79/157 ม.เดอะแพนท์ ซิมพลีส</p>
+                        <p>ถ.รามคำแหง 118 แขวงสะพานสูง</p>
+                        <p>เขตสะพานสูง กรุงเทพฯ 10240</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 Thanawat Nantanalin. All Rights Reserved.</p>
+                <p>Portfolio for Faculty of Medicine (Medical Science), Srinakharinwirot University</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal for Viewing Full Portfolio Pages / Certificates -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-slate-800 text-white border-b border-slate-700">
+                <h4 id="lightbox-caption" class="font-bold text-sm sm:text-base truncate pr-4">รายละเอียดเอกสาร</h4>
+                <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-slate-700 hover:bg-swu-red text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="max-h-[80vh] overflow-y-auto flex items-center justify-center bg-black p-2">
+                <img id="lightbox-img" src="" alt="Preview" class="max-w-full h-auto rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Box (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">คัดลอกข้อมูลเรียบร้อยแล้ว</span>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Activity Category Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const activityCards = document.querySelectorAll('.activity-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button styles
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-swu-red', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-slate-700');
+                });
+                btn.classList.remove('bg-white', 'text-slate-700');
+                btn.classList.add('bg-swu-red', 'text-white', 'shadow-sm');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                activityCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Lightbox Modal Functions
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(imgSrc, caption) {
+            lightboxImg.src = imgSrc;
+            lightboxCaption.textContent = caption;
+            lightboxModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close Lightbox with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+
+        // Copy to Clipboard using execCommand fallback & Toast Message
+        function copyText(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toastBox.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
